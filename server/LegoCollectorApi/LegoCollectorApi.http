@@ -1,0 +1,6 @@
+@LegoCollectorApi_HostAddress = http://localhost:5058
+
+GET {{LegoCollectorApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
