@@ -5,6 +5,10 @@ import LegoList from "./LegoList";
 export default function App() {
   const [token, setToken] = useState("");
 
+  function handleLogout() {
+    setToken("");
+  }
+
   return (
     <div style={{ padding: 20, fontFamily: "Arial" }}>
       <h2>Lego Collector</h2>
@@ -13,7 +17,7 @@ export default function App() {
         <Login onLogin={setToken} />
       ) : (
         <>
-          <button onClick={() => setToken("")} style={{ marginBottom: 10 }}>
+          <button onClick={handleLogout} style={{ marginBottom: 10 }}>
             Logout
           </button>
 

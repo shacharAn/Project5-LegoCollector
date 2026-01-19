@@ -93,6 +93,7 @@
             value={name}
             onChange={(e) => setName(e.target.value)}
             />
+
             <input
             placeholder="Price"
             type="number"
@@ -100,6 +101,7 @@
             onChange={(e) => setPrice(e.target.value)}
             style={{ marginLeft: 6 }}
             />
+
             <button onClick={handleAdd} style={{ marginLeft: 6 }}>
             Add
             </button>
@@ -107,19 +109,38 @@
 
         {error && <p style={{ color: "red" }}>{error}</p>}
 
-        <ul>
+        <table border="1" cellPadding="6" style={{ borderCollapse: "collapse" }}>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th style={{ width: 120 }}>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
             {legoSets.map((s) => (
-            <li key={s.id}>
-                {s.name} - ₪{s.price}
-                <button
-                onClick={() => handleDelete(s.id)}
-                style={{ marginLeft: 10, color: "red" }}
-                >
-                Delete
-                </button>
-            </li>
+                <tr key={s.id}>
+                <td>{s.name}</td>
+                <td>₪{s.price}</td>
+                <td>
+                    <button
+                    onClick={() => handleDelete(s.id)}
+                    style={{ color: "red" }}
+                    >
+                    Delete
+                    </button>
+                </td>
+                </tr>
             ))}
-        </ul>
+
+            {legoSets.length === 0 && (
+                <tr>
+                <td colSpan="3">No sets yet</td>
+                </tr>
+            )}
+            </tbody>
+        </table>
         </div>
     );
     }

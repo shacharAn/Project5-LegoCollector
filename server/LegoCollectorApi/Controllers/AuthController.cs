@@ -15,7 +15,7 @@ public class AuthController : ControllerBase
 
     public record LoginRequest(string Username, string Password);
 
-    [HttpPost("login")]
+    [HttpPost]
     public IActionResult Login([FromBody] LoginRequest req)
     {
         if (req.Username != "admin" || req.Password != "1234")
